@@ -40,10 +40,10 @@ export const WALL_COST = { wood: 2 };
 export const COOK_TIME = 0.8;
 
 export const WOLF_HP = 50;
-export const WOLF_SPEED = 96;
+export const WOLF_SPEED = 110;
 export const WOLF_BITE = 8;
 export const WOLF_BITE_COOLDOWN = 1.0;
-export const WOLF_SPAWN_PER_NIGHT = 1; // +1 per day survived, capped below
+export const WOLF_SPAWN_PER_NIGHT = 2; // +1 per day survived, capped below
 
 export const SCORE_DAY = 100;
 export const SCORE_GATHER = 2;

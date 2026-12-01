@@ -15,7 +15,7 @@ export function createWolf(x, y) {
   };
 }
 
-/** How many wolves tonight: one, plus one per day survived, capped at five. */
+/** How many wolves tonight: two, plus one per day survived, capped at five. */
 export function wolvesForNight(day) {
   return Math.min(5, WOLF_SPAWN_PER_NIGHT + day - 1);
 }
