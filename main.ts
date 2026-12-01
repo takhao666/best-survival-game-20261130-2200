@@ -1,3 +1,7 @@
+// Emberfall — this entry's survival game (best-survival-game-20261130-2200).
+// This program hands the game in: it copies game/ and screenshots/ beside this file
+// into the output dir and writes dossier.json, the summary the judge reads.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -49,6 +53,18 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// Hand-in summary: read back the dossier just written and report its size plus how many
+// game files were handed in, so a local run shows the entry is complete.
+if (existsSync(join(out, 'dossier.json'))) {
+  const dossierBytes = lstatSync(join(out, 'dossier.json')).size;
+  const countGameFiles = (dir: string): number => {
+    let count = 0;
+    for (const e of readdirSync(dir, { withFileTypes: true })) count += e.isDirectory() ? countGameFiles(join(dir, e.name)) : 1;
+    return count;
+  };
+  console.log(`Emberfall hand-in: dossier.json ${dossierBytes.toLocaleString('en-US')} bytes, ${countGameFiles(join(out, 'game'))} game files in ${out}`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
